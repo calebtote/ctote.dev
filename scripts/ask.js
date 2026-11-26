@@ -1,7 +1,25 @@
 "use strict";
 
-const campaign = { repositories: 89, merged: 88, authors: 2, days: 29 };
+const campaign = { repositories: 89, merged: 88, authors: 2 };
 const topics = {
+  codingTools: {
+    title: "How did you roll out AI coding tools to engineers?",
+    body: "I wanted engineers to try Claude Code and Codex without anyone passing API keys around, so we serve them through AWS Bedrock. Engineers sign in with company SSO, each person gets their own model access, and usage is costed to the person who ran it. When someone asks what it costs, we have a straight answer, and we can widen access where it’s paying off.",
+    next: ["evaluation", "assistant", "agents"],
+    terms: /claude|codex|copilot|\bide\b|coding (?:assistant|tool|agent)s?|bedrock|ai.*(?:rollout|roll out)|(?:rollout|roll out).*\bai\b/i
+  },
+  evaluation: {
+    title: "How do you know when to trust AI code review?",
+    body: "We measure it. I set up an evaluation lab that runs AI reviewers over merge requests our engineers already reviewed and scores how closely they match. It shows which kinds of changes the AI catches reliably and where it still needs a person. I’d rather earn that trust with numbers than ask for it.",
+    next: ["codingTools", "ownership", "lessons"],
+    terms: /trust|evaluat|review.*\bai\b|\bai\b.*review|quality|\btest/i
+  },
+  environments: {
+    title: "How does a new service get started?",
+    body: "From our service template. One repo already holds the Go API, Lambda functions, Terraform, a local Docker environment, the CI pipeline and OpenAPI docs, and secrets stay encrypted in the repo with SOPS and KMS. A new service starts on the paved road instead of inventing its own, so the engineer’s first week goes to the feature, not the build.",
+    next: ["migration", "delivery", "codingTools"],
+    terms: /template|new service|scaffold|environment|local dev|onboard|getting started|start a service/i
+  },
   brain: {
     title: "Can an agent learn from the last time it got something wrong?",
     body: "That’s why I designed and built a self-learning platform brain. Say an agent calls a deployment healthy and an engineer finds a problem it missed. I want the next run to have that correction, along with the evidence behind it. The agent can draw on that experience right away. Turning it into advice the whole team relies on takes another step.",
@@ -16,7 +34,7 @@ const topics = {
   },
   deliveryFramework: {
     title: "What’s the most interesting thing you’ve built?",
-    body: "I helped lead the team that built our agentic delivery framework. Before we built it, two engineers rolled out the same CI change across 89 repositories. It took 29 days from the first request to the last merge. Now an engineer can file one ticket and spend their time on the services that need a different fix.",
+    body: "I helped lead the team that built our agentic delivery framework. Before we built it, two engineers rolled out the same CI change across about 90 repositories. It took a month from the first request to the last merge. Now an engineer can file one ticket and spend their time on the services that need a different fix.",
     next: ["ownership", "backlog", "rollout", "director"],
     terms: /flagship|what.*(?:built|build)|what did you create/i
   },
@@ -53,7 +71,7 @@ const topics = {
   assistant: {
     title: "How do engineers at Gearbox use the AI assistant you helped build?",
     body: "When something breaks, I want the person on call to spend their time figuring out what happened. I helped build our internal AI assistant at Gearbox to help triage incidents and manage the rotation. It picks up smaller jobs for us too, like pulling together release notes.",
-    next: ["oncall", "brain", "agents"],
+    next: ["oncall", "codingTools", "brain"],
     terms: /assistant|release notes|triage|applied ai|ai tools/i
   },
   agents: {
@@ -69,16 +87,16 @@ const topics = {
     terms: /product|outcome|philosophy/i
   },
   rollout: {
-    title: "How long did one CI change across 89 repos take?",
-    body: "The old rollout gives us a real yardstick. Two engineers opened 89 requests for one CI change. The first opened May 21 and the last merge landed June 19. With the framework we can start all that work from one ticket. We designed for about a day end to end, with each service moving as soon as its own checks pass.",
+    title: "How long did one CI change across ~90 repos take?",
+    body: "The old rollout gives us a real yardstick. Two engineers opened about 90 requests for one CI change, and it took a month from the first request to the last merge. 99% of them merged. With the framework we can start all that work from one ticket. We designed for about a day end to end, with each service moving as soon as its own checks pass.",
     next: ["backlog", "workflow", "ownership"],
-    terms: /89|rollout|fleet|repos|toil|calculat|numbers/i
+    terms: /89|90|rollout|fleet|repos|toil|calculat|numbers/i
   },
   backlog: {
     title: "Where does delivery still get stuck waiting?",
-    body: "Dependency updates. We looked at 2,330 update requests. Even the ones that merged took a median of 7.2 days. The 115 still open had a median age of 227 days. Opening a request is the easy part. The interesting platform problem is getting the routine ones finished and putting the ones that genuinely need a decision in front of the right engineer.",
+    body: "Dependency updates. We looked at more than 2,300 update requests. Even the ones that merged took about a week at the median, and about 1 in 20 were still open after more than 7 months. Opening a request is the easy part. The interesting platform problem is getting the routine ones finished and putting the ones that genuinely need a decision in front of the right engineer.",
     next: ["rollout", "agents", "delivery"],
-    terms: /backlog|dependenc|waiting|227/i
+    terms: /backlog|dependenc|waiting/i
   },
   delivery: {
     title: "How quickly can someone try a change?",
@@ -124,10 +142,10 @@ const branches = [
     tree: { deliveryFramework: { workflow: { rollout: {} }, ownership: {}, agents: {} } } },
   { name: "Technical direction", summary: "Leading an infrastructure org",
     tree: { director: { team: {}, handsOn: {}, outcome: {} } } },
-  { name: "Design & architecture", summary: "The platform and where delivery waits",
-    tree: { migration: { delivery: {}, backlog: {} } } },
-  { name: "Applied AI", summary: "The engineering assistant and agent memory",
-    tree: { assistant: { brain: { lessons: {} } } } },
+  { name: "Design & architecture", summary: "The paved road, the service template and where work waits",
+    tree: { migration: { delivery: {}, backlog: {} }, environments: {} } },
+  { name: "Applied AI", summary: "Coding agents, AI review and the engineering assistant",
+    tree: { codingTools: { evaluation: {} }, assistant: { brain: { lessons: {} } } } },
   { name: "On-call & incidents", summary: "Rotations, launches and the pager",
     tree: { oncall: { launch: {} } } },
   { name: "Background", summary: "How I got here",
@@ -150,7 +168,7 @@ function element(tag, className, text) {
 }
 function rolloutFigure() {
   const figure = element("figure", "ask-record");
-  figure.append(element("figcaption", "", "CI rollout · May–June 2026"));
+  figure.append(element("figcaption", "", "One CI change · about a month"));
   const grid = element("div", "ask-grid");
   grid.setAttribute("aria-hidden", "true");
   for (let i = 0; i < campaign.repositories; i++) {
@@ -158,17 +176,18 @@ function rolloutFigure() {
     cell.style.setProperty("--delay", (i % 18) * 21 + "ms");
     grid.append(cell);
   }
-  figure.append(grid, element("strong", "", `${campaign.merged} merged · ${campaign.repositories - campaign.merged} closed`), element("small", "", `GitLab merge history · ${campaign.repositories} repositories · ${campaign.authors} engineers · ${campaign.days} days`));
+  figure.append(grid, element("strong", "", `${Math.round(campaign.merged / campaign.repositories * 100)}% merged`), element("small", "", `GitLab merge history · ~90 repositories · ${campaign.authors} engineers by hand`));
   return figure;
 }
 function backlogFigure() {
   const states = [
-    { label: "Open", count: 115, value: "227 days", detail: "Median age of the updates still open across 29 repositories." },
-    { label: "Merged", count: 1004, value: "7.2 days", detail: "Median time from opening a dependency update to merging it." },
-    { label: "Closed", count: 1211, value: "1,211", detail: "Update requests closed without merging. This includes requests that may have been superseded." }
+    { label: "Open", count: 115, value: "7+ months", detail: "Median age of the updates still open, across about 30 repositories." },
+    { label: "Merged", count: 1004, value: "~1 week", detail: "Median time from opening a dependency update to merging it." },
+    { label: "Closed", count: 1211, value: "Half", detail: "Closed without merging, including updates replaced by newer ones." }
   ];
+  const total = states.reduce((sum, state) => sum + state.count, 0);
   const figure = element("figure", "ask-record ask-backlog");
-  const title = element("figcaption", "", "2,330 dependency updates");
+  const title = element("figcaption", "", "2,300+ dependency updates");
   const bar = element("div", "backlog-bar");
   bar.setAttribute("aria-hidden", "true");
   const controls = element("div", "backlog-options");
@@ -186,14 +205,14 @@ function backlogFigure() {
     const segment = element("i", "");
     segment.style.flexGrow = state.count;
     bar.append(segment);
-    const button = element("button", "", state.label + " · " + state.count.toLocaleString("en-US"));
+    const button = element("button", "", state.label + " · " + Math.round(state.count / total * 100) + "%");
     button.onclick = () => {
       select(i);
       gtag("event", "ask_chart_select", { chart: "dependency_updates", option: state.label });
     };
     controls.append(button);
   });
-  figure.append(title, bar, controls, reading, element("small", "", "GitLab merge history · November 1, 2026"));
+  figure.append(title, bar, controls, reading, element("small", "", "GitLab merge history · late 2026"));
   select(0);
   return figure;
 }

@@ -98,6 +98,8 @@ details[open] summary span { transform: rotate(45deg); }
 .pipeline i { font-style: normal; color: var(--green); }
 .deployment-diagram>p { font-size: 10px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
 .factory-diagram { background: #e9eee9; }
+.environment-diagram { background: #eef0e2; }
+.quality-diagram { background: #ebefe7; }
 .request { font-size: 12px; text-align: center; margin-top: 15px; }
 .request span { display: block; padding: 5px; }
 .bridge { text-align: center; color: white; background: var(--green); padding: 12px; border-radius: 6px; font-size: 15px; }
@@ -124,6 +126,8 @@ details[open] summary span { transform: rotate(45deg); }
 .career h4 { grid-column: 2; font-size: 15px; line-height: 1.4; margin: 0; }
 .career p { grid-column: 2; font-size: 11px; margin: 3px 0 0; line-height: 1.5; }
 .career .education { border-top: 1px solid var(--line); font-size: 10px; padding-top: 12px; line-height: 1.8; margin: 0; }
+.career .career-link { margin: 6px 0 -8px; font-size: 13px; }
+.career-note { flex-wrap: wrap; row-gap: 4px; }
 .contact { display: grid; grid-template-columns: 1fr 1.75fr; align-items: center; gap: 0 35px; padding: 26px 30px; background: #eaf0df; border: 1px solid #dde5cf; border-radius: 10px; margin-bottom: 28px; }
 .contact>.eyebrow { grid-column: 1 / -1; margin-bottom: 8px; }
 .contact h2 { font-size: 36px; margin: 0; }
