@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#f5f3ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/ask.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPS9WXPQTD"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YPS9WXPQTD');</script>
 </head>
@@ -104,6 +105,7 @@
 <h3>One ticket across many services.</h3>
 <p>I helped lead the team that built our agentic delivery framework and worked on its design and implementation. Its agents take one requested change across the services it touches, with pipeline checks before merge and after deployment.</p>
 <p>We gave the agents context about our platform and built the tools to validate their changes. Engineers use the resulting evidence to decide what’s ready to ship.</p>
+<div class="project-note"><button type="button" id="ask-project" class="text-link" hidden>Ask me how it works</button></div>
 <div class="project-note"><a class="text-link" href="mailto:caleb.tote@gmail.com?subject=Let%E2%80%99s%20talk%20about%20AI-assisted%20delivery">Happy to talk through the work on a call. <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="factory-diagram illustration" aria-label="Delivery workflow: AI-assisted software delivery">
@@ -168,4 +170,19 @@
 <div><a href="mailto:caleb.tote@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/calebtote">LinkedIn ↗</a><a href="#home">Back to top ↑</a>
 </div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<button id="ask-launch" type="button" aria-haspopup="dialog" aria-controls="ask-panel" hidden><span class="ask-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Ask Caleb</button>
+<dialog id="ask-panel" aria-labelledby="ask-title">
+  <div class="ask-shell">
+    <div class="ask-head"><div><p>Caleb Tote · In conversation</p><h2 id="ask-title">Ask Caleb<i>.</i></h2></div><button id="ask-close" aria-label="Close conversation" autofocus>×</button></div>
+    <div class="ask-nav" aria-label="Conversation controls">
+      <button id="ask-back" aria-label="Previous answer" disabled>‹</button><button id="ask-forward" aria-label="Next answer in history" disabled>›</button>
+      <span id="ask-location"></span><button id="ask-index" aria-controls="ask-thread">All questions</button>
+    </div>
+    <div id="ask-thread" role="region" aria-label="Conversation" tabindex="-1"></div>
+    <div class="ask-compose"><div id="ask-choices" aria-label="Suggested questions"></div>
+    <form id="ask-form"><label for="ask-text">Your question</label><input id="ask-text" required maxlength="250" placeholder="Ask about my work…" autocomplete="off"><button>Ask</button></form></div>
+  </div>
+</dialog>
+<script src="scripts/ask-plates.js"></script>
+<script src="scripts/ask.js"></script>
 </body></html>
