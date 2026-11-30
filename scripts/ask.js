@@ -406,14 +406,14 @@ projectLauncher.hidden = false;
 projectLauncher.onclick = () => {
   opener = projectLauncher;
   panel.showModal();
-  gtag("event", "ask_open", { source: "project_button" });
+  gtag("event", "ask_open", { entry_point: "project_button" });
   if (visits[position]?.key !== "workflow") visit("workflow", undefined, "project_button");
 };
 launcher.hidden = false;
 launcher.onclick = () => {
   opener = launcher;
   panel.showModal();
-  gtag("event", "ask_open", { source: "launcher" });
+  gtag("event", "ask_open", { entry_point: "launcher" });
   if (!visits.length) visit("deliveryFramework", undefined, "start");
 };
 document.querySelector("#ask-close").onclick = () => panel.close();
