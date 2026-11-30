@@ -4,7 +4,7 @@ const campaign = { repositories: 89, merged: 88, authors: 2 };
 const topics = {
   codingTools: {
     title: "How did you roll out AI coding tools to engineers?",
-    body: "I wanted engineers to try Claude Code and Codex without anyone passing API keys around, so we serve them through AWS Bedrock. Engineers sign in with company SSO, each person gets their own model access, and usage is costed to the person who ran it. When someone asks what it costs, we have a straight answer, and we can widen access where it’s paying off.",
+    body: "I wanted engineers to try Claude Code and Codex without anyone passing API keys around, so we serve them through AWS Bedrock. Engineers sign in with company SSO, each person gets their own model access, and we can see what each person’s usage costs. When someone asks what it costs, we have a straight answer, and we can widen access where it’s paying off.",
     next: ["evaluation", "assistant", "agents"],
     terms: /claude|codex|copilot|\bide\b|coding (?:assistant|tool|agent)s?|bedrock|ai.*(?:rollout|roll out)|(?:rollout|roll out).*\bai\b/i
   },
@@ -22,7 +22,7 @@ const topics = {
   },
   brain: {
     title: "Can an agent learn from the last time it got something wrong?",
-    body: "That’s why I designed and built a self-learning platform brain. Say an agent calls a deployment healthy and an engineer finds a problem it missed. I want the next run to have that correction, along with the evidence behind it. The agent can draw on that experience right away. Turning it into advice the whole team relies on takes another step.",
+    body: "Say an agent calls a deployment healthy and the engineer on call spots a problem it missed. I built a memory system for that moment. I want the next run to have that correction, along with the evidence behind it. The agent can draw on that experience right away. Turning it into advice the whole team relies on takes another step.",
     next: ["lessons", "assistant", "ownership"],
     terms: /brain|self.learn|memor(?:y|ies)|learn from|repeat.*mistake/i
   },
@@ -76,7 +76,7 @@ const topics = {
   },
   agents: {
     title: "Where do agents fit on an engineering team?",
-    body: "Say we need the same change in dozens of services. The first one might take some thought. By the twentieth, what I want from my team is their judgment on the exceptions. I helped lead the team that built the agents and frameworks that can implement a change, run the checks, and bring the evidence back to an engineer. That’s what I mean by amplifying my team.",
+    body: "Say we need the same change in dozens of services. The first one might take some thought. By the twentieth, what I want from my team is their judgment on the exceptions. I helped lead the team that built the agents and frameworks that can implement a change, run the checks, and bring the evidence back to an engineer. That leaves our engineers time to work through the cases where their judgment matters.",
     next: ["rollout", "outcome", "assistant"],
     terms: /agent|framework|amplif|automat|\bai\b/i
   },
@@ -272,9 +272,6 @@ function questionButton(id, method) {
   return button;
 }
 
-// GA must not receive personal data, and visitors sometimes type their email or phone number.
-const redact = text => text.replace(/\S+@\S+/g, "[email]").replace(/\+?\d[\d\s().-]{6,}\d/g, "[number]").slice(0, 100);
-
 function visit(key, prompt, method) {
   if (topics[key]) explored.add(key);
   visits.splice(position + 1);
@@ -285,7 +282,7 @@ function visit(key, prompt, method) {
     method,
     topic_id: key || "no_match",
     branch: branchOf[key]?.name || "none",
-    question: redact(prompt || topics[key].title)
+    question: topics[key]?.title || "Unmatched question"
   });
 }
 
@@ -373,9 +370,10 @@ function render(focus = true) {
     thread.append(conversationTree());
   } else {
     const group = element("article", "ask-turn");
-    group.append(element("h3", "ask-prompt", prompt || topic.title), element("p", "ask-speaker", "Caleb"), element("p", "ask-answer", topic?.body || "I’d be happy to talk that one through over email. In here, try asking me about a rollout, the tools we use, or what happens when the pager goes off."));
+    group.append(element("h3", "ask-prompt", prompt || topic.title), element("p", "ask-speaker", "Caleb"), element("p", "ask-answer", topic?.body || "I haven’t written an answer to that one yet. You can email me, or pick a question below about rollouts, tools or life on call."));
     if (!topic) {
       const email = element("a", "ask-email", "Email Caleb ↗");
+      email.dataset.linkPurpose = "email";
       email.href = "mailto:caleb.tote@gmail.com";
       group.append(email);
     }

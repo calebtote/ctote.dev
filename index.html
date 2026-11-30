@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caleb Tote | Developer platforms & applied AI</title>
-<meta name="description" content="Caleb Tote leads cloud infrastructure at Gearbox, building the developer platform, environments and AI tools engineers use to ship. His platforms carry services for more than a million concurrent players.">
+<meta name="description" content="Caleb Tote leads cloud infrastructure at Gearbox. Explore the developer platform his team built, the move from hours to minutes per deployment, and his work on AI tools for engineers.">
 <link rel="canonical" href="https://ctote.dev/">
 <meta property="og:title" content="Caleb Tote | Developer platforms & applied AI">
-<meta property="og:description" content="Developer experience, platform engineering and applied AI work by Caleb Tote.">
+<meta property="og:description" content="Inside Caleb Tote’s work at Gearbox, from faster deployments to rolling out one change across dozens of repositories.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ctote.dev/">
 <meta name="theme-color" content="#f5f3ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css?v=christmas-2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <link rel="stylesheet" href="css/ask.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YPS9WXPQTD"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-YPS9WXPQTD',{page_title:document.title});</script>
@@ -21,7 +21,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="header-shell">
 <header class="header wrap"><a class="identity" href="#home" aria-label="Caleb Tote, home"><span class="monogram">ct.</span><span class="identity-name">Caleb Tote</span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about-me">About</a><a href="resume.html">Résumé</a><a class="christmas-link" href="https://ctote.christmas/">ctote.christmas<span class="christmas-lights" aria-hidden="true"></span></a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav></header>
+<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about-me">About</a><a href="resume.html">Résumé</a><a class="christmas-link" data-link-purpose="christmas_site" href="https://ctote.christmas/">ctote.christmas<span class="christmas-lights" aria-hidden="true"></span></a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav></header>
 </div>
 <main id="main">
 <section class="hero wrap" id="home">
@@ -29,9 +29,9 @@
 <div class="hero-copy">
 <div class="eyebrow"><span class="dot"></span> Developer experience · Platforms · Applied AI</div>
 <h1>I build cloud platforms<br><em>for engineers.</em></h1>
-<p class="hero-intro">I’m Caleb. I lead cloud infrastructure at Gearbox, where my team builds the paved road our engineers use to create, ship and run services.</p>
-<p class="hero-description">That road takes a merge request to a dev deployment in about 11 minutes and carries services for more than a million concurrent players. Now I’m building AI into it, from coding assistants for our engineers to agents that ship one change across the fleet.</p>
-<div class="hero-actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="text-link" href="mailto:caleb.tote@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
+<p class="hero-intro">I’m Caleb. I lead cloud infrastructure at Gearbox. My team builds the tools our engineers use to get a change off their laptops and into a game.</p>
+<p class="hero-description">At Gearbox, a teammate can try a change in a development environment about 11 minutes after the merge request opens. Lately I’ve been working on a different question: how can one engineer roll out a change across 90 repositories?</p>
+<div class="hero-actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="text-link" data-link-purpose="email" href="mailto:caleb.tote@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
 </div>
 <div class="career-note"><span>Currently at <b>Gearbox</b></span><span>Previously <b>Electronic Arts</b></span><span><b>15+ years</b> building software</span>
 </div>
@@ -52,10 +52,9 @@
 <section class="work wrap section" id="work">
 <div class="section-heading">
 <div>
-<p class="eyebrow">01 / Selected work</p>
 <h2>Selected work.</h2>
 </div>
-<p>My role is noted on each project, from hands-on implementation to technical direction.</p>
+<p>These projects grew out of questions engineers brought to my team, from “How do I ship my first service?” to “Do I really have to make this change 90 times?”</p>
 </div>
 <article class="project" id="platform">
 <div class="project-index">01 <span>/ Developer platform</span>
@@ -68,7 +67,7 @@
 <details>
 <summary>Inside the transformation <span aria-hidden="true">+</span></summary>
 <div class="detail-content"><ul><li>Perforce and Bamboo → GitLab and GitLab CI/CD.</li><li>CloudFormation → Terraform and Terragrunt.</li><li>Consul → AWS Secrets Manager.</li><li>Fragmented logging and metrics → unified, cost-tracked observability in Datadog.</li><li>Every service inherits standard monitors from one shared baseline, so a fix to an alert reaches every team at once.</li><li>The Gearbox Cloud: one AWS organization that sets networking and security for 100+ accounts.</li></ul>
-<p>Our two-person DevOps team grew into a multi-national cloud infrastructure team. New hires already knew the tools we had chosen, which made onboarding faster.</p>
+<p>Our two-person DevOps team grew into a multinational cloud infrastructure team. New hires already knew the tools we had chosen, which made onboarding faster.</p>
 </div>
 </details>
 </div>
@@ -86,9 +85,9 @@
 </div>
 <div class="project-copy">
 <p class="eyebrow">Technical direction</p>
-<h3>New services start production-ready.</h3>
-<p>Engineers start a service from our template instead of a blank repository. One repo holds the Go API, Lambda functions, Terraform, a local Docker environment, the CI pipeline and OpenAPI docs, so the first day on a service looks like the hundredth.</p>
-<p>Secrets stay encrypted in the repo with SOPS and KMS, and the pipeline is wired to the paved road before the first commit. Nobody spends their first week assembling a build.</p>
+<h3>A starting point for every new service.</h3>
+<p>When someone starts a service, the first question should be what it needs to do. Our template gives them a Go API, Lambda functions and a local Docker environment they can run from day one.</p>
+<p>The same repository holds the infrastructure, pipeline and API docs. We keep secrets encrypted with SOPS and KMS, so the engineer can take a feature from local development through deployment using the setup they started with.</p>
 </div>
 <div class="environment-diagram illustration" aria-label="Service template contents">
 <div class="diagram-label">SERVICE TEMPLATE</div>
@@ -102,10 +101,9 @@
 </div>
 <div class="project-copy">
 <p class="eyebrow">Designed, built & led rollout</p>
-<h3>AI in every engineer’s workflow.</h3>
-<p>I brought Claude Code and Codex to our engineers through AWS Bedrock. Engineers sign in with company SSO, each person gets their own model access, and usage is costed to the person who ran it. We can expand what works and see what it costs.</p>
+<h3>Coding tools behind one sign-in.</h3>
+<p>I rolled out Claude Code and Codex through AWS Bedrock. Engineers sign in with their company account, and we can see what each person’s usage costs. That gives us a way to decide where to expand access.</p>
 <p>I also helped design and build our internal AI assistant for incident triage and on-call. It takes smaller jobs off engineers’ plates, like release notes. AI code review runs from one shared set of instructions across our repositories.</p>
-<div class="project-note">I led the coding-assistant rollout and built the assistant alongside other engineers.</div>
 </div>
 <div class="assistant-diagram illustration" aria-label="AI-assisted development capabilities">
 <div class="diagram-label">AI-ASSISTED DEVELOPMENT</div>
@@ -120,17 +118,17 @@
 <div class="project-copy">
 <p class="eyebrow">Design, engineering &amp; technical leadership</p>
 <h3>One ticket across many services.</h3>
-<p>I helped lead the team that built our agentic delivery framework and worked on its design and implementation. Its agents take one requested change across every service it touches.</p>
-<p>Our yardstick was a CI change two engineers rolled out by hand to about 90 repositories. It took a month, and 99% of those changes merged. The framework is built to run the same rollout from one ticket in about a day, with each service merging as soon as its own checks pass.</p>
-<p>We gave the agents context about our platform and built the tools that validate their work. Engineers decide what ships from the evidence and spend their time on the services that need a different fix.</p>
+<p>Two engineers once spent a month rolling out one CI change across 89 repositories. By the end, 88 changes had merged. That rollout gave us a concrete problem to design for.</p>
+<p>I helped lead, design and build a framework that starts the same work from one ticket. Agents open changes in parallel. Each service can move as soon as its own checks pass.</p>
+<p>Our target for a rollout like that is about a day. The part I care most about is what happens when a check fails: an engineer can go straight to the service that needs a different fix.</p>
 <div class="project-note"><button type="button" id="ask-project" class="text-link" hidden>Ask me how it works</button></div>
-<div class="project-note"><a class="text-link" href="mailto:caleb.tote@gmail.com?subject=Let%E2%80%99s%20talk%20about%20AI-assisted%20delivery">Happy to talk through the work on a call. <span aria-hidden="true">↗</span></a></div>
+<div class="project-note"><a class="text-link" data-link-purpose="email" href="mailto:caleb.tote@gmail.com?subject=Let%E2%80%99s%20talk%20about%20AI-assisted%20delivery">Email me about this project <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="factory-diagram illustration" aria-label="Delivery workflow: AI-assisted software delivery">
 <div class="diagram-label">DELIVERY WORKFLOW</div>
 <div class="diagram-core"><span aria-hidden="true">↗</span> AI-assisted delivery</div>
 <div class="diagram-rows"><span>01 <b>Planning</b></span><span>02 <b>Implementation</b></span><span>03 <b>Code review</b></span><span>04 <b>Testing & validation</b></span><span>05 <b>Deployment</b></span></div>
-<div class="diagram-caption">~90 repos · 1 ticket · about a day</div>
+<div class="diagram-caption">Design target: about a day from one ticket</div>
 </div>
 </article>
 <article class="project" id="quality">
@@ -138,13 +136,13 @@
 </div>
 <div class="project-copy">
 <p class="eyebrow">Designed & directed</p>
-<h3>Checks that run before people have to.</h3>
-<p>Quality is part of the paved road. Changes are checked in the pipeline before merge and again after deployment, and an agent’s change faces the same gates as a person’s.</p>
+<h3>How we check a change.</h3>
+<p>Our pipeline tests each change before merge and checks the service again after deployment. We use the same checks whether a person or an agent wrote the change.</p>
 <p>We test the AI too. I set up an evaluation lab that scores AI code reviews against the reviews our engineers actually wrote, so we know where to trust it before we lean on it.</p>
 </div>
 <div class="quality-diagram illustration" aria-label="Quality gates">
 <div class="diagram-label">QUALITY GATES</div>
-<div class="diagram-core"><span aria-hidden="true">✓</span> Shift-left by default</div>
+<div class="diagram-core"><span aria-hidden="true">✓</span> Before and after deployment</div>
 <div class="diagram-rows"><span>01 <b>Pipeline checks before merge</b></span><span>02 <b>Health checks after deploy</b></span><span>03 <b>Standard monitors on every service</b></span><span>04 <b>AI review, scored against engineers</b></span>
 </div>
 <div class="diagram-caption">The same gates for people and agents</div>
@@ -153,21 +151,21 @@
 </section>
 <section class="principles" id="listening" aria-label="How I listen to engineers">
 <div class="wrap principles-inner">
-<p class="eyebrow">02 / Voice of the developer</p><blockquote>“Make on-call<br><em>not suck.</em>”</blockquote>
+<p class="eyebrow">Life on call</p><blockquote>“Make on-call<br><em>not suck.</em>”</blockquote>
 <div>
-<p>I treat engineers’ pain as the backlog. When on-call becomes unsustainable, our engineering leaders join the rotation until the workload improves. An alert is easier to fix once it has woken you up.</p>
-<p>We measure where work waits, too. Across 2,300+ dependency updates, even routine ones took about a week to merge, and 1 in 20 sat open for more than 7 months. We moved about 30 repositories onto one shared update policy so the routine ones stop waiting on people.</p>
-<p>I authored our launch rotation and incident-management framework. We run mock launches so engineers can practice investigating unfamiliar systems before players are waiting.</p>
+<p>When the pager keeps going off, our engineering leaders join the rotation until the workload improves. It’s easier to decide which alerts need fixing once one has woken you up.</p>
+<p>We also look for work that quietly piles up. Of the 2,300-plus dependency updates we looked at, the ones that merged took about a week at the median, and 1 in 20 sat open for more than 7 months. We moved about 30 repositories onto one shared update policy so the routine ones stop waiting on people.</p>
+<p>I wrote our incident guidelines and launch rotation. During mock launches, we give engineers a system they haven’t worked on and let them investigate together. I want their first chance to practice to come before players are waiting.</p>
 </div>
 </div>
 </section>
 <section class="about wrap section" id="about-me">
 <div>
-<p class="eyebrow">03 / A little background</p>
+<p class="eyebrow">A little background</p>
 <h2>About me.</h2>
 <p class="about-intro">I’m based in Dallas–Fort Worth, Texas, and have worked in software engineering since 2010. Before that, I was a network administrator.</p>
-<p>At Gearbox, I lead a multi-national cloud infrastructure team. I own technical direction, hiring, long-range roadmaps and cloud cost management, and I guide how we run AI workloads across the company. Infrastructure density work I led saves more than $1 million a year.</p>
-<p>I still build. Prototyping new systems and shaping them with the engineers who use them is my favorite part of the job.</p>
+<p>At Gearbox, I lead a multinational cloud infrastructure team. I own technical direction, hiring, long-range roadmaps and cloud cost management, and I guide how we run AI workloads across the company. Work I led to make better use of our existing infrastructure saves more than $1 million a year.</p>
+<p>I still make time to prototype. My favorite part is sitting down with the first engineer who tries something I’ve built and hearing where they got stuck.</p>
 <div class="tags"><span>Developer experience</span><span>Platform engineering</span><span>AI-assisted development</span><span>Quality engineering</span><span>Cloud infrastructure</span>
 </div>
 </div>
@@ -194,17 +192,17 @@
 </div>
 </section>
 <section class="contact wrap" id="contact">
-<p class="eyebrow">04 / Let’s talk</p>
+<p class="eyebrow">Let’s talk</p>
 <h2>Have something<br> <em>in mind?</em></h2>
 <div class="contact-bottom">
-<p>I enjoy comparing notes with people working on developer experience, platforms and applied AI.</p>
-<div class="contact-actions"><a class="button" href="mailto:caleb.tote@gmail.com">Email Caleb <span aria-hidden="true">↗</span></a><a class="text-link" href="https://www.linkedin.com/in/calebtote">Connect on LinkedIn ↗</a>
+<p>If your team is working through a tricky rollout, a noisy pager or a new use for AI, I’d love to hear how you’re approaching it.</p>
+<div class="contact-actions"><a class="button" data-link-purpose="email" href="mailto:caleb.tote@gmail.com">Email Caleb <span aria-hidden="true">↗</span></a><a class="text-link" data-link-purpose="linkedin" href="https://www.linkedin.com/in/calebtote">Connect on LinkedIn ↗</a>
 </div>
 </div>
 </section>
 </main>
 <footer class="wrap"><span>© <span id="year">2026</span> Caleb Tote</span>
-<div><a href="mailto:caleb.tote@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/calebtote">LinkedIn ↗</a><a href="resume.html">Résumé</a><a href="#home">Back to top ↑</a>
+<div><a data-link-purpose="email" href="mailto:caleb.tote@gmail.com">Email ↗</a><a data-link-purpose="linkedin" href="https://www.linkedin.com/in/calebtote">LinkedIn ↗</a><a href="resume.html">Résumé</a><a href="#home">Back to top ↑</a>
 </div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <button id="ask-launch" type="button" aria-haspopup="dialog" aria-controls="ask-panel" hidden><span class="ask-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Ask Caleb</button>
@@ -220,7 +218,7 @@
     <form id="ask-form"><label for="ask-text">Your question</label><input id="ask-text" required maxlength="250" placeholder="Ask about my work…" autocomplete="off"><button>Ask</button></form></div>
   </div>
 </dialog>
-<script src="scripts/analytics.js"></script>
+<script src="scripts/analytics.js?v=2"></script>
 <script src="scripts/ask-plates.js"></script>
-<script src="scripts/ask.js?v=2"></script>
+<script src="scripts/ask.js?v=3"></script>
 </body></html>
