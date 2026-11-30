@@ -23,26 +23,18 @@ h3 { font-size: 27px; line-height: 1.2; letter-spacing: -.8px; margin: 10px 0 14
 .eyebrow { font: 10px/1.5 var(--mono); letter-spacing: 1px; text-transform: uppercase; color: #52624f; }
 .dot, .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 7px; }
 .status-dot { background: #98703d; margin-right: 4px; }
-/* A short strand of lights on either side of the seasonal link. */
-.christmas-link {
-  display: flex; justify-content: center; align-items: center; gap: 16px;
-  min-height: 36px; background: #224738; color: #fff7de;
-  font: 13px/1.4 Georgia, serif; letter-spacing: .3px;
-}
-.christmas-link:is(:hover, :focus-visible) { background: #173d30; text-decoration: underline; text-underline-offset: 3px; }
-.christmas-link:focus-visible { outline: 2px solid #f3ce83; outline-offset: -3px; }
+.christmas-link { position: relative; color: var(--green); white-space: nowrap; }
 .christmas-lights {
-  position: relative; width: 38px; height: 7px;
+  position: absolute; left: 50%; bottom: 5px; margin-left: -16px; width: 32px; height: 5px;
   border-top: 1px solid #84967d; transform-origin: center top;
 }
 .christmas-lights::before {
-  content: ""; position: absolute; top: 0; left: 3px;
-  width: 5px; height: 7px; border-radius: 2px 2px 50% 50%;
-  background: #e69887; box-shadow: 13px 0 #f4cf86, 26px 0 #a3cda2;
+  content: ""; position: absolute; top: 0; left: 2px;
+  width: 4px; height: 5px; border-radius: 2px 2px 50% 50%;
+  background: #ae453f; box-shadow: 12px 0 #bc8733, 24px 0 #568661;
 }
 @media (prefers-reduced-motion: no-preference) {
   .christmas-lights::before { animation: christmas-glow 3.8s ease-in-out infinite alternate; }
-  .christmas-lights:last-child::before { animation-delay: -2s; }
   .christmas-link:is(:hover, :focus-visible) .christmas-lights { animation: christmas-sway 1.1s ease-in-out infinite alternate; }
   .christmas-link:is(:hover, :focus-visible) .christmas-lights::before { animation-duration: 1.2s; }
 }
@@ -261,6 +253,11 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .career { padding: 18px; }
   .career>div { grid-template-columns: 80px 1fr; gap: 0 10px; }
   .contact-actions { gap: 12px; }
+}
+@media (max-width: 520px) {
+  .header:has(.christmas-link) .identity-name { display: none; }
+  .header:has(.christmas-link) .monogram { display: grid; }
+  nav:has(.christmas-link) { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
