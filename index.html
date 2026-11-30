@@ -30,7 +30,7 @@
 <div class="eyebrow"><span class="dot"></span> Developer experience · Platforms · Applied AI</div>
 <h1>I build cloud platforms<br><em>for engineers.</em></h1>
 <p class="hero-intro">I’m Caleb. I lead cloud infrastructure at Gearbox. My team builds the tools our engineers use to get a change off their laptops and into a game.</p>
-<p class="hero-description">At Gearbox, a teammate can try a change in a development environment about 11 minutes after the merge request opens. Lately I’ve been working on a different question: how can one engineer roll out a change across 90 repositories?</p>
+<p class="hero-description">We cut the time from opening a merge request to trying the change in development to a median of 11 minutes. When the same CI change had to reach about 90 repositories, I helped build the framework that brought a month of rollout work down to about a day.</p>
 <div class="hero-actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="text-link" data-link-purpose="email" href="mailto:caleb.tote@gmail.com">Say hello <span aria-hidden="true">↗</span></a>
 </div>
 <div class="career-note"><span>Currently at <b>Gearbox</b></span><span>Previously <b>Electronic Arts</b></span><span><b>15+ years</b> building software</span>
@@ -46,7 +46,7 @@
 <div class="panel-bottom"><span>100+ AWS accounts</span><span>~30 shared services</span>
 </div></aside>
 </div>
-<div class="facts"><a href="#platform"><strong>~11 min</strong><span>Merge request to first dev deployment <i aria-hidden="true">↗</i></span></a><a href="#factory"><strong>1 ticket → ~90 repos</strong><span>A month-long rollout, built to finish in about a day <i aria-hidden="true">↗</i></span></a><a href="#ai"><strong>AI for every engineer</strong><span>Coding agents, review and triage, with guardrails <i aria-hidden="true">↗</i></span></a>
+<div class="facts"><a href="#platform"><strong>~11 min</strong><span>Merge request to first dev deployment <i aria-hidden="true">↗</i></span></a><a href="#factory"><strong>1 ticket → ~90 repos</strong><span>From a month by hand to about a day <i aria-hidden="true">↗</i></span></a><a href="#ai"><strong>AI for every engineer</strong><span>Coding agents, review and triage, with guardrails <i aria-hidden="true">↗</i></span></a>
 </div>
 </section>
 <section class="work wrap section" id="work">
@@ -118,9 +118,9 @@
 <div class="project-copy">
 <p class="eyebrow">Design, engineering &amp; technical leadership</p>
 <h3>One ticket across many services.</h3>
-<p>Two engineers once spent a month rolling out one CI change across 89 repositories. By the end, 88 changes had merged. That rollout gave us a concrete problem to design for.</p>
+<p>Two engineers once spent a month rolling out one CI change across 89 repositories. By the end, 88 changes had merged. Most services needed the same fix. The exceptions were where we needed an engineer’s judgment.</p>
 <p>I helped lead, design and build a framework that starts the same work from one ticket. Agents open changes in parallel. Each service can move as soon as its own checks pass.</p>
-<p>Our target for a rollout like that is about a day. The part I care most about is what happens when a check fails: an engineer can go straight to the service that needs a different fix.</p>
+<p>That rollout now takes about a day. When a check fails, the engineer sees which service needs attention and the evidence behind it.</p>
 <div class="project-note"><button type="button" id="ask-project" class="text-link" hidden>Ask me how it works</button></div>
 <div class="project-note"><a class="text-link" data-link-purpose="email" href="mailto:caleb.tote@gmail.com?subject=Let%E2%80%99s%20talk%20about%20AI-assisted%20delivery">Email me about this project <span aria-hidden="true">↗</span></a></div>
 </div>
@@ -128,7 +128,7 @@
 <div class="diagram-label">DELIVERY WORKFLOW</div>
 <div class="diagram-core"><span aria-hidden="true">↗</span> AI-assisted delivery</div>
 <div class="diagram-rows"><span>01 <b>Planning</b></span><span>02 <b>Implementation</b></span><span>03 <b>Code review</b></span><span>04 <b>Testing & validation</b></span><span>05 <b>Deployment</b></span></div>
-<div class="diagram-caption">Design target: about a day from one ticket</div>
+<div class="diagram-caption">One ticket · ~90 repositories · about a day</div>
 </div>
 </article>
 <article class="project" id="quality">
@@ -155,7 +155,7 @@
 <div>
 <p>When the pager keeps going off, our engineering leaders join the rotation until the workload improves. It’s easier to decide which alerts need fixing once one has woken you up.</p>
 <p>We also look for work that quietly piles up. Of the 2,300-plus dependency updates we looked at, the ones that merged took about a week at the median, and 1 in 20 sat open for more than 7 months. We moved about 30 repositories onto one shared update policy so the routine ones stop waiting on people.</p>
-<p>I wrote our incident guidelines and launch rotation. During mock launches, we give engineers a system they haven’t worked on and let them investigate together. I want their first chance to practice to come before players are waiting.</p>
+<p>I wrote our incident guidelines and launch rotation. During mock launches, we give engineers a system they haven’t worked on and let them investigate together. By launch day, they’ve already worked through an unfamiliar incident together.</p>
 </div>
 </div>
 </section>
@@ -220,5 +220,5 @@
 </dialog>
 <script src="scripts/analytics.js?v=2"></script>
 <script src="scripts/ask-plates.js"></script>
-<script src="scripts/ask.js?v=3"></script>
+<script src="scripts/ask.js?v=4"></script>
 </body></html>

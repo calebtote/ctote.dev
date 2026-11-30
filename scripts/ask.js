@@ -22,7 +22,7 @@ const topics = {
   },
   brain: {
     title: "Can an agent learn from the last time it got something wrong?",
-    body: "Say an agent calls a deployment healthy and the engineer on call spots a problem it missed. I built a memory system for that moment. I want the next run to have that correction, along with the evidence behind it. The agent can draw on that experience right away. Turning it into advice the whole team relies on takes another step.",
+    body: "Say an agent calls a deployment healthy and the engineer on call spots a problem it missed. I built a memory system for that moment. The next run gets the engineer’s correction and the evidence behind it. Turning it into advice the whole team relies on takes another step.",
     next: ["lessons", "assistant", "ownership"],
     terms: /brain|self.learn|memor(?:y|ies)|learn from|repeat.*mistake/i
   },
@@ -52,7 +52,7 @@ const topics = {
   },
   ownership: {
     title: "Which part of the delivery framework is yours?",
-    body: "I helped set the technical direction, led the work alongside the team, and contributed to the implementation. One design choice I care about is who does the checking. An agent can figure out how to change a particular service. Our pipelines can test that change before merge and check the service after deployment. I want the engineer handling an exception to see exactly which check needs their attention.",
+    body: "I helped set the technical direction, led the work alongside the team, and contributed to the implementation. One design choice I care about is who does the checking. An agent can figure out how to change a particular service. Our pipelines can test that change before merge and check the service after deployment. When a check fails, the engineer handling the exception sees exactly where it failed.",
     next: ["workflow", "brain", "handsOn", "director"],
     terms: /your role|contribut|ownership|which part|personally|did you lead/i
   },
@@ -88,7 +88,7 @@ const topics = {
   },
   rollout: {
     title: "How long did one CI change across ~90 repos take?",
-    body: "The old rollout gives us a real yardstick. Two engineers opened about 90 requests for one CI change, and it took a month from the first request to the last merge. 99% of them merged. With the framework we can start all that work from one ticket. We designed for about a day end to end, with each service moving as soon as its own checks pass.",
+    body: "The old rollout gives us a real yardstick. Two engineers opened about 90 requests for one CI change, and it took a month from the first request to the last merge. 99% of them merged. With the framework, the rollout takes about a day from one ticket. Each service moves as soon as its checks pass.",
     next: ["backlog", "workflow", "ownership"],
     terms: /89|90|rollout|fleet|repos|toil|calculat|numbers/i
   },
